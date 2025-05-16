@@ -28,6 +28,9 @@ extern "C" {
 /* Standard Include. */
 #include <stdio.h>
 #include <string.h>
+
+#include <time.h>
+#include <inttypes.h>
 //#include "log_service.h"
 
 #define LOG_NONE     0
@@ -36,10 +39,24 @@ extern "C" {
 #define LOG_INFO     3
 #define LOG_DEBUG    4
 #define LOG_VERBOSE  5
+#define LOG_CUSTOM   6
 
 #ifndef LIBRARY_LOG_LEVEL
     #define LIBRARY_LOG_LEVEL LOG_INFO
 #endif
+
+static inline const char* getTimeString(void) {
+    static char buffer[32];
+    struct timespec ts;
+
+    clock_gettime(CLOCK_REALTIME, &ts);  // Get current time with subsecond precision
+
+    snprintf(buffer, sizeof(buffer), "%0ld.%03ld", ts.tv_sec, ts.tv_nsec / 1000000);  // Convert nanoseconds to milliseconds
+
+    return buffer;
+}
+
+
 
 /* Metadata information to prepend to every log message. */
 #ifndef LOG_METADATA_FORMAT
@@ -73,6 +90,7 @@ extern "C" {
         #define LogError( message )    SdkLog( ( "[ERROR]"LOG_METADATA_FORMAT, LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogWarn( message )     SdkLog( ( "[WARN]"LOG_METADATA_FORMAT, LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogInfo( message )     SdkLog( ( "[INFO]"LOG_METADATA_FORMAT, LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
+        #define LogCustom( message )   SdkLog( ( "[CUSTOM][%s]"LOG_METADATA_FORMAT, getTimeString(), LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogDebug( message )    SdkLog( ( "[DEBUG]"LOG_METADATA_FORMAT, LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogVerbose( message )    SdkLog( ( "[VERBOSE]"LOG_METADATA_FORMAT, LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
 
@@ -81,6 +99,7 @@ extern "C" {
         #define LogError( message )    SdkLog( ( "[ERROR]"LOG_METADATA_FORMAT, LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogWarn( message )     SdkLog( ( "[WARN]"LOG_METADATA_FORMAT, LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogInfo( message )     SdkLog( ( "[INFO]"LOG_METADATA_FORMAT, LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
+        #define LogCustom( message )   SdkLog( ( "[CUSTOM][%s]"LOG_METADATA_FORMAT, getTimeString(), LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogDebug( message )    SdkLog( ( "[DEBUG]"LOG_METADATA_FORMAT, LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogVerbose( message )
 
@@ -89,6 +108,7 @@ extern "C" {
         #define LogError( message )    SdkLog( ( "[ERROR]"LOG_METADATA_FORMAT, LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogWarn( message )     SdkLog( ( "[WARN]"LOG_METADATA_FORMAT, LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogInfo( message )     SdkLog( ( "[INFO]"LOG_METADATA_FORMAT, LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
+        #define LogCustom( message )   SdkLog( ( "[CUSTOM][%s]"LOG_METADATA_FORMAT, getTimeString(), LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogDebug( message )
         #define LogVerbose( message )
 
@@ -97,6 +117,7 @@ extern "C" {
         #define LogError( message )    SdkLog( ( "[ERROR]"LOG_METADATA_FORMAT, LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogWarn( message )     SdkLog( ( "[WARN]"LOG_METADATA_FORMAT, LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogInfo( message )
+        #define LogCustom( message )   SdkLog( ( "[CUSTOM][%s]"LOG_METADATA_FORMAT, getTimeString(), LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogDebug( message )
         #define LogVerbose( message )
 
@@ -105,6 +126,7 @@ extern "C" {
         #define LogError( message )    SdkLog( ( "[ERROR]"LOG_METADATA_FORMAT, LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogWarn( message )
         #define LogInfo( message )
+        #define LogCustom( message )   SdkLog( ( "[CUSTOM][%s]"LOG_METADATA_FORMAT, getTimeString(), LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogDebug( message )
         #define LogVerbose( message )
 
@@ -113,6 +135,7 @@ extern "C" {
         #define LogError( message )
         #define LogWarn( message )
         #define LogInfo( message )
+        #define LogCustom( message )   SdkLog( ( "[CUSTOM][%s]"LOG_METADATA_FORMAT, getTimeString(), LOG_METADATA_ARGS ) ); SdkLog( message ); SdkLog( ( "\r\n" ) )
         #define LogDebug( message )
         #define LogVerbose( message )
 

@@ -23,7 +23,7 @@ option(ENABLE_MEMORY_SANITIZER "Enable memory sanitizer" OFF)
 option(ENABLE_THREAD_SANITIZER "Enable thread sanitizer" OFF)
 
 # Option to enable metric logging
-option(METRIC_PRINT_ENABLED "Enable Metric print logging" OFF)
+option(METRIC_PRINT_ENABLED "Enable Metric print logging" ON)
 
 # Option to enable media loopback
 option(ENABLE_MEDIA_LOOPBACK "Enable media loopback" OFF)
